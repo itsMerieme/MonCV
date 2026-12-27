@@ -199,15 +199,20 @@ h1, h2, h3 {
   justify-content: center;
   gap: 1.4rem;
   border-radius: 3px;
+  border: 0;
   font-size: .77rem;
+  font-family: inherit;
   font-weight: 700;
   text-decoration: none;
+  cursor: pointer;
   transition: transform .2s ease, background-color .2s ease;
 }
 
 .button:hover { transform: translateY(-2px); }
 .button-primary { background: var(--green); color: var(--white); }
 .button-primary:hover { background: var(--green-dark); }
+.button-secondary { border: 1px solid var(--green); background: transparent; color: var(--green); }
+.button-secondary:hover { background: var(--mint); }
 
 .text-link {
   color: var(--ink);
@@ -668,4 +673,89 @@ h1, h2, h3 {
     scroll-behavior: auto !important;
     transition-duration: .01ms !important;
   }
+}
+
+@page {
+  size: A4;
+  margin: 14mm;
+}
+
+@media print {
+  body {
+    background: #fff;
+    color: var(--ink);
+    font-size: 10pt;
+    line-height: 1.4;
+  }
+
+  .skip-link,
+  .main-nav,
+  .hero-actions,
+  .scroll-cue,
+  .site-footer { display: none !important; }
+
+  .site-header,
+  .section-shell { width: 100%; }
+
+  .site-header {
+    min-height: 0;
+    padding-bottom: 4mm;
+  }
+
+  .hero {
+    min-height: 0;
+    padding: 8mm 0;
+    grid-template-columns: 1.2fr .8fr;
+    gap: 8mm;
+  }
+
+  .hero h1 { font-size: 34pt; }
+  .hero-card { min-height: 0; padding: 4mm; animation: none; }
+  .orbit-art { width: 40mm; }
+
+  .about-section,
+  .education-section,
+  .beyond-section { padding: 9mm 0; }
+
+  .journey-section,
+  .skills-section,
+  .contact-section {
+    padding: 9mm 0;
+    background: #fff;
+    color: var(--ink);
+  }
+
+  .journey-section .section-heading h2,
+  .skills-section .section-heading h2,
+  .contact-section h2 { font-size: 25pt; }
+
+  .skills-section .eyebrow,
+  .contact-section .eyebrow { color: var(--green); }
+
+  .skill-card {
+    min-height: 0;
+    border-color: #ccc;
+  }
+
+  .skill-card p,
+  .erp-note,
+  .contact-copy,
+  .contact-footer { color: #333; }
+
+  .skill-index,
+  .skills-section .accent-dot,
+  .contact-section .accent-dot { color: var(--green); }
+
+  .contact-footer {
+    margin-top: 5mm;
+    border-color: #aaa;
+  }
+
+  .experience-details summary { display: none; }
+  .experience-details > :not(summary) { display: block !important; }
+
+  .timeline-entry,
+  .education-item,
+  .skill-card,
+  .principle { break-inside: avoid; }
 }
