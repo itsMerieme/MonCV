@@ -9,6 +9,9 @@
   --green-dark: #164f48;
   --mint: #dceae3;
   --lime: #c7d982;
+  --radius-control: 8px;
+  --radius-card: 16px;
+  --shadow-card: 0 16px 38px rgba(25, 46, 50, .09);
   --serif: Georgia, 'Times New Roman', serif;
   --sans: 'DM Sans', 'Segoe UI', sans-serif;
   --display: 'Manrope', 'Segoe UI', sans-serif;
@@ -101,7 +104,7 @@ summary:focus-visible {
   font-size: .79rem;
   font-weight: 600;
   text-decoration: none;
-  transition: color .2s ease;
+  transition: color .2s ease, background-color .2s ease;
 }
 
 .main-nav a:hover,
@@ -198,17 +201,20 @@ h1, h2, h3 {
   align-items: center;
   justify-content: center;
   gap: 1.4rem;
-  border-radius: 3px;
+  border-radius: var(--radius-control);
   border: 0;
   font-size: .77rem;
   font-family: inherit;
   font-weight: 700;
   text-decoration: none;
   cursor: pointer;
-  transition: transform .2s ease, background-color .2s ease;
+  transition: transform .2s ease, background-color .2s ease, box-shadow .2s ease;
 }
 
-.button:hover { transform: translateY(-2px); }
+.button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(25, 46, 50, .12);
+}
 .button-primary { background: var(--green); color: var(--white); }
 .button-primary:hover { background: var(--green-dark); }
 .button-secondary { border: 1px solid var(--green); background: transparent; color: var(--green); }
@@ -229,8 +235,9 @@ h1, h2, h3 {
   padding: 1.4rem;
   overflow: hidden;
   border: 1px solid #d7e2dc;
-  border-radius: 4px;
+  border-radius: var(--radius-card);
   background: linear-gradient(145deg, #e6eee7 0%, #d8e5dd 100%);
+  box-shadow: var(--shadow-card);
   animation: arrive .8s ease both;
 }
 
@@ -489,7 +496,7 @@ h1, h2, h3 {
 .experience-details li { padding: .13rem 0 .13rem .2rem; }
 .experience-details li::marker { color: #8ba85d; }
 
-.education-section { padding-top: 105px; padding-bottom: 115px; }
+.education-section { padding-top: 105px; padding-bottom: 115px; background: var(--white); }
 .education-list { border-top: 1px solid var(--line); }
 
 .education-item {
@@ -500,10 +507,11 @@ h1, h2, h3 {
   align-items: center;
   gap: 1.5rem;
   border-bottom: 1px solid var(--line);
-  transition: padding .2s ease, background-color .2s ease;
+  border-radius: var(--radius-control);
+  transition: background-color .2s ease;
 }
 
-.education-item:hover { padding-right: 1rem; padding-left: 1rem; background: rgba(220, 234, 227, .45); }
+.education-item:hover { background: rgba(220, 234, 227, .55); }
 .education-date { color: var(--green); font-size: .7rem; font-weight: 700; }
 .education-item h3 { margin: 0 0 .25rem; font-size: .98rem; font-weight: 700; letter-spacing: -.025em; }
 .education-item p { margin: 0; color: var(--muted); font-size: .77rem; }
@@ -525,7 +533,11 @@ h1, h2, h3 {
   min-height: 205px;
   padding: 1.65rem 2.5rem 1.5rem 0;
   border-bottom: 1px solid rgba(255, 255, 255, .17);
+  border-radius: var(--radius-control);
+  transition: background-color .2s ease;
 }
+
+.skill-card:hover { background-color: rgba(255, 255, 255, .04); }
 
 .skill-card:nth-child(odd) { border-right: 1px solid rgba(255, 255, 255, .17); }
 .skill-card:nth-child(even) { padding-left: 2.5rem; }
@@ -632,7 +644,18 @@ h1, h2, h3 {
   body { font-size: 15px; }
   .site-header, .site-footer, .section-shell { width: min(100% - 40px, 1080px); }
   .site-header { min-height: 0; }
-  .main-nav { gap: .25rem 1rem; }
+  .main-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4rem; }
+  .main-nav a {
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: .45rem .25rem;
+    border-radius: var(--radius-control);
+    background: rgba(220, 234, 227, .55);
+    text-align: center;
+  }
+  .main-nav a:hover { background: var(--mint); }
   .hero { padding-top: 72px; padding-bottom: 95px; display: flex; flex-direction: column; align-items: stretch; gap: 2.5rem; }
   .hero h1 { font-size: clamp(3.65rem, 17vw, 5rem); }
   .hero-role { font-size: .8rem; }
@@ -720,7 +743,8 @@ h1, h2, h3 {
   }
 
   .hero h1 { font-size: 34pt; }
-  .hero-card { min-height: 0; padding: 4mm; animation: none; }
+  .hero-card { min-height: 0; padding: 4mm; box-shadow: none; animation: none; }
+  .button { box-shadow: none; }
   .orbit-art { width: 40mm; }
 
   .about-section,
