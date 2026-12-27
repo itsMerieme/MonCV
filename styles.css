@@ -605,6 +605,14 @@ h1, h2, h3 {
 .site-footer .brand { font-size: .76rem; }
 .site-footer p { margin: 0; color: #7a8887; font-size: .67rem; }
 
+.cv-page-main { padding: 75px 0 100px; }
+.cv-page-heading { max-width: 700px; margin: 0 auto 2.5rem; text-align: center; }
+.cv-page-heading .eyebrow { margin-bottom: 1rem; }
+.cv-page-heading h1 { margin-bottom: .8rem; font-size: clamp(3rem, 7vw, 5rem); font-weight: 600; line-height: 1.05; }
+.cv-page-copy { margin-bottom: 1.6rem; color: var(--muted); font-size: .9rem; }
+.cv-page-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: .8rem; }
+.cv-preview { width: 100%; height: min(82vh, 1100px); min-height: 600px; border: 1px solid var(--line); border-radius: 4px; background: var(--white); }
+
 @keyframes arrive {
   from { opacity: 0; transform: translateY(14px); }
   to { opacity: 1; transform: translateY(0); }
@@ -660,6 +668,8 @@ h1, h2, h3 {
   .detail-row { grid-template-columns: 85px 1fr; }
   .contact-section { padding-top: 72px; }
   .contact-footer { margin-top: 3.5rem; gap: .65rem 1.2rem; }
+  .cv-page-main { padding: 55px 0 70px; }
+  .cv-preview { height: 70vh; min-height: 480px; }
   .site-footer { min-height: 75px; flex-wrap: wrap; justify-content: center; padding: 1rem 0; }
   .site-footer .brand { margin-right: auto; }
   .site-footer p { order: 3; width: 100%; text-align: center; }
